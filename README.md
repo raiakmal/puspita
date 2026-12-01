@@ -9,26 +9,31 @@ Aplikasi ini dibangun menggunakan **PHP Native** dan **MySQL/MariaDB** tanpa ket
 ## ✨ Fitur Utama
 
 ### 1. Dashboard & Analitik Okupansi
-- Ringkasan statistik real-time: Total FKTP, Total Ruangan, Total Tempat Tidur (Bed), Total Pasien Harian, Hari Irisan (Over Kapasitas), dan Rata-rata **BOR (*Bed Occupancy Rate*)**.
+
+- Ringkasan statistik real-time: Total FKTP, Total Ruangan, Total Tempat Tidur (Bed), Total Pasien Harian, Hari Irisan (Over Kapasitas), dan Rata-rata **BOR (_Bed Occupancy Rate_)**.
 - Grafik peringkat BOR tertinggi per FKTP dengan indikator warna status (Normal $\le 85\%$, Waspada $> 85\%$, dan Over Kapasitas $> 100\%$).
 - Grafik proporsi distribusi FKTP berdasarkan wilayah kerja.
 - Filter dinamis berdasarkan wilayah kerja, bulan, dan tahun.
 
 ### 2. Manajemen Master Data
+
 - **Data FKTP**: Pengelolaan data Puskesmas dan Klinik Pratama beserta fitur pencarian, filter jenis FKTP, detail modal, dan import data massal via CSV.
-- **Data Ruangan**: Pengelolaan kapasitas tempat tidur (*bed*) pada masing-masing ruangan di setiap FKTP.
+- **Data Ruangan**: Pengelolaan kapasitas tempat tidur (_bed_) pada masing-masing ruangan di setiap FKTP.
 
 ### 3. Pencatatan & Monitoring Okupansi
-- **Input Okupansi Harian**: Input jumlah pasien rawat inap harian secara manual maupun unggah massal menggunakan format CSV lengkap dengan fitur pratinjau (*preview*) data.
+
+- **Input Okupansi Harian**: Input jumlah pasien rawat inap harian secara manual maupun unggah massal menggunakan format CSV lengkap dengan fitur pratinjau (_preview_) data.
 - **Matriks Okupansi**: Tampilan tabel kalender harian per ruangan dalam satu bulan penuh untuk memantau tingkat keterisian tempat tidur setiap tanggal.
 - **Gantt Chart Okupansi**: Visualisasi jadwal dan alokasi pasien rawat inap per ruangan untuk mendeteksi potensi penumpukan atau irisan pasien.
-- **Pending / Irisan**: Deteksi otomatis hari rawat inap yang melebihi kapasitas tempat tidur ruangan (*over capacity*) untuk keperluan verifikasi klaim.
+- **Pending / Irisan**: Deteksi otomatis hari rawat inap yang melebihi kapasitas tempat tidur ruangan (_over capacity_) untuk keperluan verifikasi klaim.
 
 ### 4. Pelaporan & Ekspor Dokumen
+
 - **Laporan & Berita Acara**: Pembuatan rekapitulasi okupansi bulanan dan Berita Acara Verifikasi Klaim siap cetak (mendukung tampilan kertas putih otomatis saat mencetak/PDF maupun ekspor dokumen).
 
 ### 5. Administrasi & Keamanan Sistem
-- **Role-Based Access Control (RBAC)**: Pembagian hak akses untuk `admin_bpjs`, `verifikator_bpjs`, `viewer_bpjs`, `admin_fktp`, dan `viewer_fktp` dengan pembatasan cakupan data (*data scoping*) otomatis sesuai wilayah/FKTP.
+
+- **Role-Based Access Control (RBAC)**: Pembagian hak akses untuk `admin_bpjs`, `verifikator_bpjs`, `viewer_bpjs`, `admin_fktp`, dan `viewer_fktp` dengan pembatasan cakupan data (_data scoping_) otomatis sesuai wilayah/FKTP.
 - **Autentikasi Lengkap**: Login, Ganti Password, serta fitur Lupa Password & Reset Password berbasis email.
 - **Log Aktivitas**: Pencatatan riwayat aktivitas pengguna untuk kebutuhan audit trail.
 - **Profil Instansi & Tema**: Pengaturan identitas instansi/kop laporan dan dukungan mode tampilan **Light Mode** serta **Dark Mode**.
@@ -87,17 +92,20 @@ puspita/
 ## 🚀 Panduan Instalasi & Konfigurasi
 
 ### 1. Prasyarat Server
+
 - Web Server (Apache / Nginx / Laragon / XAMPP)
 - PHP versi 7.4 atau 8.0+ (dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`)
 - MySQL 5.7+ atau MariaDB 10.3+
 
 ### 2. Clone Repository
+
 ```bash
-git clone https://github.com/USERNAME_ANDA/puspita.git
+git clone https://github.com/raiakmal/puspita.git
 cd puspita
 ```
 
 ### 3. Konfigurasi Database & Email
+
 1. Buat database baru di MySQL/MariaDB (misalnya `puspita_db`) dan impor struktur tabel/data awal Anda.
 2. Sesuaikan konfigurasi koneksi pada file `config/database.php`:
    ```php
@@ -107,10 +115,12 @@ cd puspita
    $user = 'root';
    $pass = '';
    ```
-3. *(Opsional)* Sesuaikan konfigurasi SMTP pada file `config/mail.php` apabila ingin mengaktifkan pengiriman email untuk fitur **Lupa Password**.
+3. _(Opsional)_ Sesuaikan konfigurasi SMTP pada file `config/mail.php` apabila ingin mengaktifkan pengiriman email untuk fitur **Lupa Password**.
 
 ### 4. Jalankan Aplikasi
+
 Letakkan folder proyek di dalam direktori web server (`htdocs` pada XAMPP atau `www` pada Laragon), lalu akses melalui browser:
+
 ```text
 http://localhost/puspita
 ```
@@ -118,10 +128,12 @@ http://localhost/puspita
 ---
 
 ## 🔒 Catatan Keamanan
-- Pastikan file `config/database.php` dan `config/mail.php` telah dimasukkan ke dalam `.gitignore` sebelum melakukan *push* ke repository publik agar kredensial server dan SMTP tetap aman.
+
+- Pastikan file `config/database.php` dan `config/mail.php` telah dimasukkan ke dalam `.gitignore` sebelum melakukan _push_ ke repository publik agar kredensial server dan SMTP tetap aman.
 - Segera ubah password akun administrator bawaan setelah proses instalasi selesai.
 
 ---
 
 ## 📄 Lisensi
-Dikembangkan untuk kebutuhan internal monitoring pelayanan rawat inap FKTP **BPJS Kesehatan Cabang Tasikmalaya — Bidang PMU**.
+
+Dikembangkan oleh Haifa Celeryn dan Muhammad Rai Akmal untuk tugas capstone project tentang kebutuhan internal monitoring pelayanan rawat inap FKTP yang bekerja sama dengan **BPJS Kesehatan Cabang Tasikmalaya — Bidang PMU**.
