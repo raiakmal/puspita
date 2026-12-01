@@ -1,0 +1,19 @@
+# Kredensial & konfigurasi sensitif lokal
+config/database.php
+config/mail.php
+.env
+.env.*
+
+# File upload dinamis (jika logo di-upload saat runtime)
+assets/img/logo_*.jpg
+assets/img/logo_*.jpeg
+assets/img/logo_*.png
+
+# File sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
